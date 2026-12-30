@@ -2,7 +2,7 @@
 
 Coleta e análise de métricas da Lightning Network (LND v0.21.4-beta, rede signet), escrita em Rust. Foi desenvolvida para o
 trabalho de conclusão de curso *Viabilidade da Lightning Network para pagamentos de varejo em hardware embarcado*
-(UTFPR, campus Cornélio Procópio, 2026), que mede latência, vazão, taxa de sucesso, custo de roteamento, energia e
+(UTFPR, campus Medianeira, 2026), que mede latência, vazão, taxa de sucesso, custo de roteamento, energia e
 disponibilidade de um nó em Raspberry Pi 5 e as compara com o critério de viabilidade do Pix.
 
 ## Comandos
@@ -32,6 +32,13 @@ ln-coletor analisar-sessao --pagamentos pagamentos.csv --sessao 1salto-sinc-1 \
 
 scp pi:dados/sondagens.csv .   &&   scp hetzner:/opt/tcc-ln/saude.csv .
 ln-coletor analisar-sondagens --sondagens sondagens.csv --saude saude.csv
+```
+
+Intervalos de confiança e gráficos do artigo (Python 3; os gráficos usam matplotlib):
+
+```sh
+python3 scripts/ic_bootstrap.py dados-experimento-2026-10-24/sessoes/pagamentos.csv
+python3 scripts/figuras.py dados-experimento-2026-10-24      # grava em figs/
 ```
 
 ## Regras de cálculo (metodologia 3.3.3 e 3.3.5)
